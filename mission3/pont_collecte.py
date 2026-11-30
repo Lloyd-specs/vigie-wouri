@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 
 from . import reglages as R
 
-MODE = "autonome"   # passer à "module" dès que le pont sera adapté à l'API de A
+MODE = "module"   # "module" = version finale via le CollecteurWouri de A
 NOM_MODULE_A = "vigie.collecte"   # module Python de la Mission 1 (Yvan)
 
 SOURCE_WOURI = "wouri"   # valeur de la colonne source de requetes : à aligner avec A
@@ -56,7 +56,7 @@ def attente_avant_reprise(retry_after: str | None, essai: int) -> float:
 def user_agent() -> str:
     """User-Agent imposé vers Wouri : VigieWouri/1.0 (+CODE_GROUPE; email)."""
     if MODE == "module":
-        return _module_a().USER_AGENT_WOURI  # A_REMPLIR : nom réel chez A
+        return _collecteur().user_agent
     code = _env_obligatoire("WOURI_GROUPE")
     email_contact = _env_obligatoire("VIGIE_CONTACT")
     return f"VigieWouri/1.0 (+{code}; {email_contact})"
@@ -65,21 +65,24 @@ def user_agent() -> str:
 def autorise(url: str) -> bool:
     """True si robots.txt autorise l'URL pour notre User-Agent (lu avant la 1re requête)."""
     if MODE == "module":
-        return _module_a().autorise(url)  # A_REMPLIR
+        c = _collecteur()
+        return c.robots.can_fetch(c.user_agent, url)
     return _robots().can_fetch(user_agent(), url)
 
 
 def delai_entre_requetes() -> float:
     """Pause entre deux requêtes vers Wouri (Crawl-delay du robots.txt, 1 s)."""
     if MODE == "module":
-        return float(_module_a().crawl_delay())  # A_REMPLIR
+        return _collecteur().delai
     return float(_robots().crawl_delay(user_agent()) or 1.0)
 
 
 def journaliser(url: str, statut: int, octets: int, duree_ms: int) -> None:
     """Une ligne dans la table requetes(source, url, statut, octets, duree_ms, date)."""
     if MODE == "module":
-        _module_a().journaliser_requete(SOURCE_WOURI, url, statut, octets, duree_ms)  # A_REMPLIR
+        mod = _module_a()
+        c = _collecteur()
+        mod.journaliser(c.base, SOURCE_WOURI, url, statut, octets, duree_ms)
         return
     R.CHEMIN_BASE.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(R.CHEMIN_BASE)
@@ -104,8 +107,28 @@ def get_json(url: str, params: dict | None, entetes: dict, cookies: dict) -> tup
     Les reprises sur 429/503 sont faites ici (mode autonome) ou par le module de A.
     """
     if MODE == "module":
-        rep = _module_a().get(url, params=params, headers=entetes, cookies=cookies)  # A_REMPLIR
-        return rep.status_code, _json_ou_none(rep), len(rep.content)
+        mod = _module_a()
+        c = _collecteur()
+        all_headers = {"User-Agent": c.user_agent, **entetes}
+        dernier = None
+        for essai in range(1, ESSAIS_MAX + 1):
+            if not autorise(url):
+                raise PermissionError(f"robots.txt interdit {url}")
+            c._attendre_son_tour()
+            debut = time.perf_counter()
+            rep = c.client.get(url, params=params, headers=all_headers, cookies=cookies)
+            duree = int((time.perf_counter() - debut) * 1000)
+            mod.journaliser(c.base, SOURCE_WOURI, str(rep.url), rep.status_code,
+                            len(rep.content), duree)
+            dernier = rep
+            if rep.status_code in (429, 503) and essai < ESSAIS_MAX:
+                pause = mod.lire_retry_after(rep)
+                if pause is None:
+                    pause = DELAI_MIN_SANS_RETRY_AFTER * (2 ** (essai - 1))
+                c.pause_jusqua = time.monotonic() + pause
+                continue
+            break
+        return dernier.status_code, _json_ou_none(dernier), len(dernier.content)
     import httpx2  # même API que httpx
 
     dernier = None
@@ -128,8 +151,26 @@ def get_json(url: str, params: dict | None, entetes: dict, cookies: dict) -> tup
 
 
 # ---------------------------------------------------------------------------
-# Outils internes
+# Outils internes – mode module (singleton CollecteurWouri de A)
 # ---------------------------------------------------------------------------
+_collecteur_cache = None
+
+
+def _collecteur():
+    """Crée une seule fois le CollecteurWouri d'Yvan, avec robots.txt pré-chargé."""
+    global _collecteur_cache
+    if _collecteur_cache is None:
+        mod = _module_a()
+        from vigie.config import charger_config
+        from vigie.base import ouvrir_base
+        config = charger_config()
+        base = ouvrir_base(R.CHEMIN_BASE)
+        c = mod.CollecteurWouri(config, base)
+        c._charger_robots()   # charge robots.txt + Crawl-delay sans requête inutile
+        _collecteur_cache = c
+    return _collecteur_cache
+
+
 def _module_a():
     import importlib
     return importlib.import_module(NOM_MODULE_A)

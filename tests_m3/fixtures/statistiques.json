@@ -1,0 +1,1078 @@
+{
+  "groupe": "G13",
+  "genere_le": "2026-11-30T21:33:38",
+  "controle": "732c827785e33ccb",
+  "annonces": [
+    {
+      "annonce": "A0001",
+      "vues": 540,
+      "clics": 127,
+      "ajouts_panier": 30,
+      "ventes": 22
+    },
+    {
+      "annonce": "A0002",
+      "vues": 258,
+      "clics": 43,
+      "ajouts_panier": 8,
+      "ventes": 8
+    },
+    {
+      "annonce": "A0003",
+      "vues": 82,
+      "clics": 14,
+      "ajouts_panier": 3,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0004",
+      "vues": 114,
+      "clics": 5,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0005",
+      "vues": 473,
+      "clics": 76,
+      "ajouts_panier": 8,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0006",
+      "vues": 713,
+      "clics": 114,
+      "ajouts_panier": 35,
+      "ventes": 24
+    },
+    {
+      "annonce": "A0007",
+      "vues": 562,
+      "clics": 79,
+      "ajouts_panier": 3,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0008",
+      "vues": 865,
+      "clics": 102,
+      "ajouts_panier": 17,
+      "ventes": 16
+    },
+    {
+      "annonce": "A0009",
+      "vues": 24,
+      "clics": 3,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0010",
+      "vues": 132,
+      "clics": 12,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0011",
+      "vues": 199,
+      "clics": 23,
+      "ajouts_panier": 1,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0012",
+      "vues": 190,
+      "clics": 8,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0013",
+      "vues": 546,
+      "clics": 52,
+      "ajouts_panier": 16,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0014",
+      "vues": 55,
+      "clics": 3,
+      "ajouts_panier": 1,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0015",
+      "vues": 321,
+      "clics": 54,
+      "ajouts_panier": 8,
+      "ventes": 8
+    },
+    {
+      "annonce": "A0016",
+      "vues": 548,
+      "clics": 89,
+      "ajouts_panier": 15,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0017",
+      "vues": 772,
+      "clics": 96,
+      "ajouts_panier": 14,
+      "ventes": 9
+    },
+    {
+      "annonce": "A0018",
+      "vues": 692,
+      "clics": 109,
+      "ajouts_panier": 25,
+      "ventes": 19
+    },
+    {
+      "annonce": "A0019",
+      "vues": 202,
+      "clics": 12,
+      "ajouts_panier": 4,
+      "ventes": 4
+    },
+    {
+      "annonce": "A0020",
+      "vues": 117,
+      "clics": 16,
+      "ajouts_panier": 1,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0021",
+      "vues": 391,
+      "clics": 91,
+      "ajouts_panier": 8,
+      "ventes": 8
+    },
+    {
+      "annonce": "A0022",
+      "vues": 862,
+      "clics": 125,
+      "ajouts_panier": 13,
+      "ventes": 10
+    },
+    {
+      "annonce": "A0023",
+      "vues": 603,
+      "clics": 51,
+      "ajouts_panier": 12,
+      "ventes": 9
+    },
+    {
+      "annonce": "A0024",
+      "vues": 609,
+      "clics": 86,
+      "ajouts_panier": 28,
+      "ventes": 4
+    },
+    {
+      "annonce": "A0025",
+      "vues": 539,
+      "clics": 59,
+      "ajouts_panier": 15,
+      "ventes": 15
+    },
+    {
+      "annonce": "A0026",
+      "vues": 818,
+      "clics": 144,
+      "ajouts_panier": 5,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0027",
+      "vues": 626,
+      "clics": 118,
+      "ajouts_panier": 2,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0028",
+      "vues": 689,
+      "clics": 69,
+      "ajouts_panier": 13,
+      "ventes": 12
+    },
+    {
+      "annonce": "A0029",
+      "vues": 344,
+      "clics": 61,
+      "ajouts_panier": 12,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0030",
+      "vues": 25,
+      "clics": 6,
+      "ajouts_panier": 1,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0031",
+      "vues": 826,
+      "clics": 72,
+      "ajouts_panier": 10,
+      "ventes": 8
+    },
+    {
+      "annonce": "A0032",
+      "vues": 273,
+      "clics": 30,
+      "ajouts_panier": 10,
+      "ventes": 4
+    },
+    {
+      "annonce": "A0033",
+      "vues": 611,
+      "clics": 84,
+      "ajouts_panier": 16,
+      "ventes": 15
+    },
+    {
+      "annonce": "A0034",
+      "vues": 377,
+      "clics": 77,
+      "ajouts_panier": 1,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0035",
+      "vues": 540,
+      "clics": 30,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0036",
+      "vues": 731,
+      "clics": 82,
+      "ajouts_panier": 15,
+      "ventes": 6
+    },
+    {
+      "annonce": "A0037",
+      "vues": 72,
+      "clics": 0,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0038",
+      "vues": 558,
+      "clics": 17,
+      "ajouts_panier": 2,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0039",
+      "vues": 56,
+      "clics": 1,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0040",
+      "vues": 226,
+      "clics": 46,
+      "ajouts_panier": 4,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0041",
+      "vues": 90,
+      "clics": 20,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0042",
+      "vues": 373,
+      "clics": 66,
+      "ajouts_panier": 10,
+      "ventes": 4
+    },
+    {
+      "annonce": "A0043",
+      "vues": 764,
+      "clics": 17,
+      "ajouts_panier": 4,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0044",
+      "vues": 782,
+      "clics": 84,
+      "ajouts_panier": 24,
+      "ventes": 14
+    },
+    {
+      "annonce": "A0045",
+      "vues": 303,
+      "clics": 10,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0046",
+      "vues": 599,
+      "clics": 7,
+      "ajouts_panier": 2,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0047",
+      "vues": 234,
+      "clics": 15,
+      "ajouts_panier": 1,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0048",
+      "vues": 428,
+      "clics": 38,
+      "ajouts_panier": 11,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0049",
+      "vues": 712,
+      "clics": 97,
+      "ajouts_panier": 12,
+      "ventes": 10
+    },
+    {
+      "annonce": "A0050",
+      "vues": 881,
+      "clics": 142,
+      "ajouts_panier": 47,
+      "ventes": 40
+    },
+    {
+      "annonce": "A0051",
+      "vues": 728,
+      "clics": 120,
+      "ajouts_panier": 33,
+      "ventes": 7
+    },
+    {
+      "annonce": "A0052",
+      "vues": 625,
+      "clics": 61,
+      "ajouts_panier": 3,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0053",
+      "vues": 807,
+      "clics": 114,
+      "ajouts_panier": 8,
+      "ventes": 5
+    },
+    {
+      "annonce": "A0054",
+      "vues": 484,
+      "clics": 34,
+      "ajouts_panier": 8,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0055",
+      "vues": 304,
+      "clics": 43,
+      "ajouts_panier": 1,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0056",
+      "vues": 476,
+      "clics": 56,
+      "ajouts_panier": 13,
+      "ventes": 5
+    },
+    {
+      "annonce": "A0057",
+      "vues": 279,
+      "clics": 60,
+      "ajouts_panier": 13,
+      "ventes": 9
+    },
+    {
+      "annonce": "A0058",
+      "vues": 397,
+      "clics": 63,
+      "ajouts_panier": 9,
+      "ventes": 4
+    },
+    {
+      "annonce": "A0059",
+      "vues": 486,
+      "clics": 25,
+      "ajouts_panier": 6,
+      "ventes": 4
+    },
+    {
+      "annonce": "A0060",
+      "vues": 405,
+      "clics": 66,
+      "ajouts_panier": 1,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0061",
+      "vues": 471,
+      "clics": 30,
+      "ajouts_panier": 4,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0062",
+      "vues": 536,
+      "clics": 133,
+      "ajouts_panier": 21,
+      "ventes": 12
+    },
+    {
+      "annonce": "A0063",
+      "vues": 671,
+      "clics": 141,
+      "ajouts_panier": 21,
+      "ventes": 7
+    },
+    {
+      "annonce": "A0064",
+      "vues": 412,
+      "clics": 0,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0065",
+      "vues": 709,
+      "clics": 20,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0066",
+      "vues": 342,
+      "clics": 54,
+      "ajouts_panier": 11,
+      "ventes": 5
+    },
+    {
+      "annonce": "A0067",
+      "vues": 554,
+      "clics": 130,
+      "ajouts_panier": 42,
+      "ventes": 13
+    },
+    {
+      "annonce": "A0068",
+      "vues": 662,
+      "clics": 33,
+      "ajouts_panier": 4,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0069",
+      "vues": 844,
+      "clics": 144,
+      "ajouts_panier": 5,
+      "ventes": 4
+    },
+    {
+      "annonce": "A0070",
+      "vues": 521,
+      "clics": 55,
+      "ajouts_panier": 6,
+      "ventes": 5
+    },
+    {
+      "annonce": "A0071",
+      "vues": 473,
+      "clics": 89,
+      "ajouts_panier": 20,
+      "ventes": 8
+    },
+    {
+      "annonce": "A0072",
+      "vues": 331,
+      "clics": 54,
+      "ajouts_panier": 6,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0073",
+      "vues": 542,
+      "clics": 100,
+      "ajouts_panier": 8,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0074",
+      "vues": 521,
+      "clics": 102,
+      "ajouts_panier": 18,
+      "ventes": 7
+    },
+    {
+      "annonce": "A0075",
+      "vues": 168,
+      "clics": 30,
+      "ajouts_panier": 9,
+      "ventes": 8
+    },
+    {
+      "annonce": "A0076",
+      "vues": 153,
+      "clics": 17,
+      "ajouts_panier": 4,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0077",
+      "vues": 794,
+      "clics": 94,
+      "ajouts_panier": 21,
+      "ventes": 19
+    },
+    {
+      "annonce": "A0078",
+      "vues": 273,
+      "clics": 16,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0079",
+      "vues": 148,
+      "clics": 14,
+      "ajouts_panier": 1,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0080",
+      "vues": 508,
+      "clics": 96,
+      "ajouts_panier": 24,
+      "ventes": 19
+    },
+    {
+      "annonce": "A0081",
+      "vues": 104,
+      "clics": 14,
+      "ajouts_panier": 1,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0082",
+      "vues": 119,
+      "clics": 26,
+      "ajouts_panier": 6,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0083",
+      "vues": 870,
+      "clics": 45,
+      "ajouts_panier": 5,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0084",
+      "vues": 774,
+      "clics": 26,
+      "ajouts_panier": 6,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0085",
+      "vues": 807,
+      "clics": 122,
+      "ajouts_panier": 16,
+      "ventes": 9
+    },
+    {
+      "annonce": "A0086",
+      "vues": 103,
+      "clics": 5,
+      "ajouts_panier": 1,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0087",
+      "vues": 406,
+      "clics": 20,
+      "ajouts_panier": 3,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0088",
+      "vues": 752,
+      "clics": 110,
+      "ajouts_panier": 28,
+      "ventes": 22
+    },
+    {
+      "annonce": "A0089",
+      "vues": 217,
+      "clics": 45,
+      "ajouts_panier": 6,
+      "ventes": 5
+    },
+    {
+      "annonce": "A0090",
+      "vues": 873,
+      "clics": 100,
+      "ajouts_panier": 6,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0091",
+      "vues": 879,
+      "clics": 210,
+      "ajouts_panier": 11,
+      "ventes": 4
+    },
+    {
+      "annonce": "A0092",
+      "vues": 549,
+      "clics": 6,
+      "ajouts_panier": 2,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0093",
+      "vues": 592,
+      "clics": 77,
+      "ajouts_panier": 18,
+      "ventes": 6
+    },
+    {
+      "annonce": "A0094",
+      "vues": 802,
+      "clics": 35,
+      "ajouts_panier": 9,
+      "ventes": 6
+    },
+    {
+      "annonce": "A0095",
+      "vues": 772,
+      "clics": 171,
+      "ajouts_panier": 9,
+      "ventes": 9
+    },
+    {
+      "annonce": "A0096",
+      "vues": 713,
+      "clics": 149,
+      "ajouts_panier": 2,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0097",
+      "vues": 455,
+      "clics": 61,
+      "ajouts_panier": 16,
+      "ventes": 15
+    },
+    {
+      "annonce": "A0098",
+      "vues": 72,
+      "clics": 1,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0099",
+      "vues": 248,
+      "clics": 15,
+      "ajouts_panier": 4,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0100",
+      "vues": 589,
+      "clics": 68,
+      "ajouts_panier": 9,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0101",
+      "vues": 204,
+      "clics": 6,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0102",
+      "vues": 468,
+      "clics": 103,
+      "ajouts_panier": 21,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0103",
+      "vues": 130,
+      "clics": 3,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0104",
+      "vues": 433,
+      "clics": 92,
+      "ajouts_panier": 6,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0105",
+      "vues": 885,
+      "clics": 81,
+      "ajouts_panier": 16,
+      "ventes": 15
+    },
+    {
+      "annonce": "A0106",
+      "vues": 659,
+      "clics": 1,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0107",
+      "vues": 308,
+      "clics": 18,
+      "ajouts_panier": 1,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0108",
+      "vues": 290,
+      "clics": 29,
+      "ajouts_panier": 5,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0109",
+      "vues": 676,
+      "clics": 107,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0110",
+      "vues": 176,
+      "clics": 30,
+      "ajouts_panier": 5,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0111",
+      "vues": 456,
+      "clics": 110,
+      "ajouts_panier": 15,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0112",
+      "vues": 661,
+      "clics": 104,
+      "ajouts_panier": 4,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0113",
+      "vues": 736,
+      "clics": 167,
+      "ajouts_panier": 43,
+      "ventes": 22
+    },
+    {
+      "annonce": "A0114",
+      "vues": 158,
+      "clics": 18,
+      "ajouts_panier": 1,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0115",
+      "vues": 347,
+      "clics": 73,
+      "ajouts_panier": 20,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0116",
+      "vues": 243,
+      "clics": 23,
+      "ajouts_panier": 3,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0117",
+      "vues": 544,
+      "clics": 51,
+      "ajouts_panier": 2,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0118",
+      "vues": 51,
+      "clics": 7,
+      "ajouts_panier": 1,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0119",
+      "vues": 220,
+      "clics": 22,
+      "ajouts_panier": 7,
+      "ventes": 5
+    },
+    {
+      "annonce": "A0120",
+      "vues": 823,
+      "clics": 54,
+      "ajouts_panier": 13,
+      "ventes": 5
+    },
+    {
+      "annonce": "A0121",
+      "vues": 509,
+      "clics": 105,
+      "ajouts_panier": 7,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0122",
+      "vues": 178,
+      "clics": 28,
+      "ajouts_panier": 2,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0123",
+      "vues": 868,
+      "clics": 195,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0124",
+      "vues": 754,
+      "clics": 108,
+      "ajouts_panier": 30,
+      "ventes": 6
+    },
+    {
+      "annonce": "A0125",
+      "vues": 205,
+      "clics": 31,
+      "ajouts_panier": 8,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0126",
+      "vues": 898,
+      "clics": 179,
+      "ajouts_panier": 21,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0127",
+      "vues": 683,
+      "clics": 153,
+      "ajouts_panier": 19,
+      "ventes": 14
+    },
+    {
+      "annonce": "A0128",
+      "vues": 137,
+      "clics": 19,
+      "ajouts_panier": 5,
+      "ventes": 3
+    },
+    {
+      "annonce": "A0129",
+      "vues": 169,
+      "clics": 32,
+      "ajouts_panier": 6,
+      "ventes": 5
+    },
+    {
+      "annonce": "A0130",
+      "vues": 322,
+      "clics": 65,
+      "ajouts_panier": 19,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0131",
+      "vues": 490,
+      "clics": 68,
+      "ajouts_panier": 11,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0132",
+      "vues": 701,
+      "clics": 114,
+      "ajouts_panier": 12,
+      "ventes": 7
+    },
+    {
+      "annonce": "A0133",
+      "vues": 182,
+      "clics": 19,
+      "ajouts_panier": 5,
+      "ventes": 1
+    },
+    {
+      "annonce": "A0134",
+      "vues": 481,
+      "clics": 65,
+      "ajouts_panier": 21,
+      "ventes": 10
+    },
+    {
+      "annonce": "A0135",
+      "vues": 631,
+      "clics": 71,
+      "ajouts_panier": 16,
+      "ventes": 12
+    },
+    {
+      "annonce": "A0136",
+      "vues": 187,
+      "clics": 14,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0137",
+      "vues": 264,
+      "clics": 61,
+      "ajouts_panier": 16,
+      "ventes": 6
+    },
+    {
+      "annonce": "A0138",
+      "vues": 242,
+      "clics": 49,
+      "ajouts_panier": 15,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0139",
+      "vues": 48,
+      "clics": 3,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0140",
+      "vues": 389,
+      "clics": 51,
+      "ajouts_panier": 13,
+      "ventes": 9
+    },
+    {
+      "annonce": "A0141",
+      "vues": 484,
+      "clics": 17,
+      "ajouts_panier": 1,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0142",
+      "vues": 299,
+      "clics": 19,
+      "ajouts_panier": 2,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0143",
+      "vues": 861,
+      "clics": 167,
+      "ajouts_panier": 12,
+      "ventes": 9
+    },
+    {
+      "annonce": "A0144",
+      "vues": 475,
+      "clics": 42,
+      "ajouts_panier": 8,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0145",
+      "vues": 871,
+      "clics": 12,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0146",
+      "vues": 79,
+      "clics": 2,
+      "ajouts_panier": 0,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0147",
+      "vues": 769,
+      "clics": 30,
+      "ajouts_panier": 5,
+      "ventes": 4
+    },
+    {
+      "annonce": "A0148",
+      "vues": 264,
+      "clics": 45,
+      "ajouts_panier": 10,
+      "ventes": 6
+    },
+    {
+      "annonce": "A0149",
+      "vues": 646,
+      "clics": 53,
+      "ajouts_panier": 11,
+      "ventes": 2
+    },
+    {
+      "annonce": "A0150",
+      "vues": 127,
+      "clics": 30,
+      "ajouts_panier": 1,
+      "ventes": 0
+    },
+    {
+      "annonce": "A0151",
+      "vues": 677,
+      "clics": 93,
+      "ajouts_panier": 16,
+      "ventes": 6
+    },
+    {
+      "annonce": "A0152",
+      "vues": 410,
+      "clics": 94,
+      "ajouts_panier": 20,
+      "ventes": 8
+    },
+    {
+      "annonce": "A0153",
+      "vues": 668,
+      "clics": 61,
+      "ajouts_panier": 17,
+      "ventes": 12
+    }
+  ]
+}
