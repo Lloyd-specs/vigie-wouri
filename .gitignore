@@ -1,0 +1,12 @@
+# Secrets (mots de passe) : jamais sur Git
+.env
+
+# Données produites par la Vigie (section 7 du sujet)
+images/
+captures/
+
+# Environnement virtuel Python
+.venv/
+
+# Fichiers temporaires de Python
+__pycache__/
