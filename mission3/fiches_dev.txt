@@ -1,0 +1,9 @@
+# Fiches de développement pour Mission 3 (G13)
+# Une fiche sans bandeau :
+/annonce/le-silence-de-foumban-a0001
+# Une fiche avec galerie (2 photos supplémentaires) :
+/annonce/les-lettres-des-anciens-a0002
+# Autres fiches pour tester :
+/annonce/les-rives-de-ma-mere-a0003
+/annonce/le-secret-de-l-harmattan-a0004
+/annonce/la-route-de-foumban-a0005
