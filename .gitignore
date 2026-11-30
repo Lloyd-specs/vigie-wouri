@@ -13,3 +13,7 @@ __pycache__/
 
 # Base de données et fichiers produits
 donnees/
+
+# Mission 3 : explorations et journaux (jamais sur Git)
+explorations/
+journaux/
