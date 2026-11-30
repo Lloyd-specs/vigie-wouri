@@ -10,3 +10,6 @@ captures/
 
 # Fichiers temporaires de Python
 __pycache__/
+
+# Base de données et fichiers produits
+donnees/
