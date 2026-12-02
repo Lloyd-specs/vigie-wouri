@@ -5,4 +5,5 @@ python-dotenv>=1.0
 # Mission 3 : navigateur piloté et captures
 playwright>=1.65
 pytest
-tzdata
+tzdatascrapy
+pydantic
