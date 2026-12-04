@@ -17,3 +17,6 @@ donnees/
 # Mission 3 : explorations et journaux (jamais sur Git)
 explorations/
 journaux/
+
+*.db
+*.log

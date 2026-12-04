@@ -31,3 +31,5 @@ if os.environ.get("LOG_REQUETES", "1") == "1":
 
 LOG_LEVEL = "INFO"
 FEED_EXPORT_ENCODING = "utf-8"
+
+MEMUSAGE_ENABLED = False
