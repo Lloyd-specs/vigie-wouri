@@ -103,7 +103,7 @@ def supprimer_metadonnees(source: str | Path, destination: str | Path):
 
 def creer_table_photos(connexion):
     """Crée la table photos si elle n'existe pas."""
-    connexion.execute("""
+    curseur = connexion.execute("""
         CREATE TABLE IF NOT EXISTS photos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             annonce_id TEXT,
@@ -125,11 +125,19 @@ def creer_table_photos(connexion):
         )
     """)
     connexion.commit()
+    return curseur.lastrowid
 
 def enregistrer_photo(connexion, chemin, annonce_id=None,
                       url_source=None, etag=None, credits=None):
     """Analyse une image et enregistre ses informations dans SQLite."""
     informations = analyser_photo(chemin)
+    doublon = connexion.execute(
+        "SELECT id FROM photos WHERE sha256 = ?",
+        (informations["sha256"],)
+    ).fetchone()
+
+    if doublon:
+        return doublon[0]
     exif = lire_exif(chemin)
 
     credits = credits or {}
