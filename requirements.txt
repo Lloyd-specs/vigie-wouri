@@ -1,3 +1,8 @@
 # Mission 1 : collecte responsable
 httpx2>=2.13
 python-dotenv>=1.0
+
+# Mission 3 : navigateur piloté et captures
+playwright>=1.65
+pytest
+tzdata
