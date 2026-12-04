@@ -1,0 +1,17 @@
+{
+ "annonce": {
+  "id": "A0003",
+  "slug": "le-fleuve-du-port-a0003",
+  "titre": "Le fleuve du port",
+  "auteur": "Clarisse Yimga",
+  "isbn": "9782416841842",
+  "prix": 10500,
+  "etat": "usé"
+ },
+ "partenaire": "Le Grenier de la Mifi",
+ "photos": [
+  "p6df6ccd6bf",
+  "padf0e9bf2a",
+  "p51046561b4"
+ ]
+}
