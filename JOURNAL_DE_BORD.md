@@ -11,3 +11,4 @@
 | 2026-11-30 | creator_8 | Mission 3 : premiers tests réussis (28/30). Captures de 3 fiches (A0001, A0002, A0003) avec Playwright Chromium. |
 | 2026-11-30 | creator_8 | Mission 3 : connexion espace partenaire (CSRF OK), rejeu API /espace/api/statistiques (768 valeurs, jeton de contrôle). |
 | 2026-11-30 | creator_8 | Mission 3 : relevé de 6 prix pour reference.csv. Mise à jour du .gitignore et requirements.txt. |
+| 2026-12-04 | Yvan Kano | Mission 1 : tests automatisés (robots.txt, 429, Crawl-delay), 4 tests réussis. |

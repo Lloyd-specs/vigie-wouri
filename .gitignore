@@ -17,3 +17,7 @@ donnees/
 # Mission 3 : explorations et journaux (jamais sur Git)
 explorations/
 journaux/
+
+
+# Fichiers temporaires de pytest
+.pytest_cache/

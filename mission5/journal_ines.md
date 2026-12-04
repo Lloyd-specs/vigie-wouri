@@ -1,0 +1,1 @@
+﻿- 2026-12-04 (Ines) : Mission 5, module OCR, prétraitements testés, table verifications, détection des annonces suspectes.
