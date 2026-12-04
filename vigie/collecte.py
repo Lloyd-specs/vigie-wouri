@@ -9,7 +9,6 @@ import httpx2
 from vigie.base import ouvrir_base
 from vigie.config import charger_config
 
-# NOUVEAU : les réglages de la reprise après un refus
 STATUTS_A_REESSAYER = (429, 503)   # « trop de requêtes » et « service indisponible »
 ATTENTE_MIN = 5.0                  # exigence du sujet : au moins 5 s sans Retry-After
 MAX_ESSAIS = 4                     # on abandonne après 4 tentatives
@@ -31,14 +30,14 @@ def journaliser(base, source, url, statut, octets, duree_ms):
 
 
 def lire_retry_after(reponse):
-    """NOUVEAU : renvoie l'attente demandée par Retry-After (en secondes), ou None."""
+    """Renvoie l'attente demandée par Retry-After (en secondes), ou None."""
     valeur = reponse.headers.get("Retry-After")
     if not valeur:
         return None
     valeur = valeur.strip()
-    if valeur.isdigit():                       # forme 1 : un nombre de secondes
+    if valeur.isdigit():
         return float(valeur)
-    try:                                       # forme 2 : une date HTTP
+    try:
         date = email.utils.parsedate_to_datetime(valeur)
     except (TypeError, ValueError):
         return None
@@ -48,15 +47,20 @@ def lire_retry_after(reponse):
 class CollecteurWouri:
     """Envoie des requêtes au site Wouri en respectant son robots.txt et ses limites."""
 
-    def __init__(self, config, base):
+    # TEST : transport, horloge et dormir sont remplaçables par les tests.
+    # Par défaut, ce sont le vrai réseau et la vraie horloge.
+    def __init__(self, config, base, transport=None,
+                 horloge=time.monotonic, dormir=time.sleep):
         self.config = config
         self.base = base
-        self.client = httpx2.Client()
+        self.client = httpx2.Client(transport=transport)
+        self.horloge = horloge
+        self.dormir = dormir
         self.user_agent = f"VigieWouri/1.0 (+{config.groupe}; {config.contact})"
-        self.robots = None             # pas encore lu
-        self.delai = 0.0               # Crawl-delay, en secondes
-        self.derniere_requete = 0.0    # heure de la dernière requête
-        self.pause_jusqua = 0.0        # NOUVEAU : aucune requête avant cette heure
+        self.robots = None
+        self.delai = 0.0
+        self.derniere_requete = 0.0
+        self.pause_jusqua = 0.0
 
     def get(self, chemin):
         """Demande une page, après avoir vérifié qu'elle est autorisée."""
@@ -82,7 +86,7 @@ class CollecteurWouri:
             self.delai = float(delai)
 
     def _envoyer(self, url):
-        """NOUVEAU : en cas de 429/503, met le site en pause puis réessaie."""
+        """En cas de 429/503, met le site en pause puis réessaie."""
         for essai in range(1, MAX_ESSAIS + 1):
             self._attendre_son_tour()
             debut = time.perf_counter()
@@ -92,22 +96,22 @@ class CollecteurWouri:
                         len(reponse.content), duree_ms)
 
             if reponse.status_code not in STATUTS_A_REESSAYER:
-                return reponse                        # cas normal
+                return reponse
 
             pause = lire_retry_after(reponse)
             if pause is None:
-                pause = ATTENTE_MIN * 2 ** (essai - 1)   # 5 s, puis 10, puis 20...
+                pause = ATTENTE_MIN * 2 ** (essai - 1)
             print(f"  {reponse.status_code} sur {url} : pause de {pause:.0f} s (essai {essai})")
-            self.pause_jusqua = time.monotonic() + pause  # TOUT le site est en pause
-        return reponse   # après MAX_ESSAIS refus, on rend la dernière réponse
+            self.pause_jusqua = self.horloge() + pause        # TEST : self.horloge
+        return reponse
 
     def _attendre_son_tour(self):
-        """NOUVEAU : attend à la fois le Crawl-delay et la fin d'une pause."""
+        """Attend à la fois le Crawl-delay et la fin d'une pause."""
         prochain = max(self.derniere_requete + self.delai, self.pause_jusqua)
-        attente = prochain - time.monotonic()
+        attente = prochain - self.horloge()                   # TEST : self.horloge
         if attente > 0:
-            time.sleep(attente)
-        self.derniere_requete = time.monotonic()
+            self.dormir(attente)                              # TEST : self.dormir
+        self.derniere_requete = self.horloge()
 
     def fermer(self):
         self.client.close()
@@ -117,7 +121,7 @@ if __name__ == "__main__":
     config = charger_config()
     base = ouvrir_base("donnees/vigie.sqlite")
     collecteur = CollecteurWouri(config, base)
-    collecteur.get("/")            # lit robots.txt (Crawl-delay = 1 s)
+    collecteur.get("/")
 
     # EXPÉRIENCE : on supprime le Crawl-delay pour imiter un robot trop rapide,
     # et provoquer volontairement des 429. Le module doit les gérer tout seul.
