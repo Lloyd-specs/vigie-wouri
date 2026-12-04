@@ -18,5 +18,11 @@ donnees/
 explorations/
 journaux/
 
+<<<<<<< HEAD
 *.db
 *.log
+=======
+
+# Fichiers temporaires de pytest
+.pytest_cache/
+>>>>>>> origin/main
