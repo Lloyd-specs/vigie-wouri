@@ -1,83 +1,79 @@
-"""Tests de l'analyse du HTML (sans Scrapy ni lxml).
+"""Tests du parseur sur des pages REELLES du site (dossier fixtures/), sans Scrapy,
+sans lxml et sans lancer le site : ils tournent partout, y compris sans reseau."""
+import json
+from pathlib import Path
 
-ATTENTION : FICHE_HTML est un exemple que j'ai imagine d'apres le sujet.
-Remplace-le par le vrai HTML d'une fiche (F12 > copier le outerHTML) pour
-verifier que le parseur lit bien le vrai site.
-"""
 from wouri_scraper import parseur
 
-FICHE_HTML = """
-<html><head>
-<meta name="wouri-controle" content="jeton-abc-123">
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Book",
- "name": "Economie du developpement",
- "author": {"@type": "Person", "name": "A. Mbarga"},
- "isbn": "978-2-7068-1234-5", "sku": "REF-001",
- "publisher": {"@type": "Organization", "name": "Librairie du Wouri"},
- "offers": {"@type": "Offer", "price": "8500", "priceCurrency": "XAF",
-            "itemCondition": "https://schema.org/UsedCondition"}}
-</script></head><body>
-<nav><img srcset="/logo-100.png 100w, /logo-200.png 200w"></nav>
-<article class="annonce">
-  <img srcset="/media/a-400.jpg 400w, /media/a-600.jpg 600w, /media/a-800.jpg 800w, /media/a-1200.jpg 1200w">
-</article>
-<a href="/annonces/?page=2">Page suivante</a>
-<a href="/annonce/ref-001/">Fiche</a>
-<a href="/partenaires/">Partenaires</a>
-<a href="/recherche?q=x">Recherche</a>
-<a href="/images/originaux/a.jpg">Original</a>
-</body></html>
-"""
+FIX = Path(__file__).parent / "fixtures"
+URL_FICHE = "http://127.0.0.1:8000/annonce/le-fleuve-du-port-a0003"
+
+
+def lire(nom):
+    return (FIX / nom).read_text(encoding="utf-8")
+
+
+def verite():
+    return json.loads(lire("verite_fiche_3_photos.json"))
 
 
 def test_jeton_de_controle():
-    assert parseur.analyser(FICHE_HTML).jeton == "jeton-abc-123"
+    page = parseur.analyser(lire("fiche_3_photos.html"))
+    assert page.jeton and len(page.jeton) == 16
 
 
-def test_extraction_annonce():
-    page = parseur.analyser(FICHE_HTML)
-    champs = parseur.extraire_annonce(page, "http://127.0.0.1:8000/annonce/ref-001/")
-    assert champs == {
-        "titre": "Economie du developpement",
-        "auteur": "A. Mbarga",
-        "isbn": "978-2-7068-1234-5",
-        "partenaire": "Librairie du Wouri",
-        "prix": "8500",
-        "etat": "Occasion",
-        "reference": "REF-001",
-    }
+def test_extraction_annonce_reelle():
+    v = verite()
+    a = v["annonce"]
+    champs = parseur.extraire_annonce(parseur.analyser(lire("fiche_3_photos.html")), URL_FICHE)
+    assert champs["titre"] == a["titre"]
+    assert champs["auteur"] == a["auteur"]          # absent du JSON-LD : lu dans <p class="auteur">
+    assert champs["isbn"] == a["isbn"]
+    assert champs["partenaire"] == v["partenaire"]  # offers.seller.name
+    assert int(champs["prix"]) == a["prix"]
+    assert champs["etat"] == a["etat"]
+    assert champs["reference"] == a["id"]
 
 
-def test_photos_seulement_400_800_1200_de_l_annonce():
-    page = parseur.analyser(FICHE_HTML)
-    photos = parseur.photos_page(page, "http://127.0.0.1:8000/annonce/ref-001/")
-    assert [p["largeur"] for p in photos] == [400, 800, 1200]
-    assert photos[0]["url"] == "http://127.0.0.1:8000/media/a-400.jpg"
+def test_photos_de_la_page_puis_de_l_api():
+    v = verite()
+    page = parseur.analyser(lire("fiche_3_photos.html"))
+    sur_page = parseur.photos_page(page, URL_FICHE)
+    assert [p["largeur"] for p in sur_page] == [400, 800, 1200]   # 1re photo seulement
+    assert page.galerie_nb == 2
+    assert parseur.url_api_photos(page) == f"/api/annonces/{v['annonce']['id']}/photos"
+    de_l_api, jeton_api = parseur.photos_api(lire("api_photos_3.json"), "http://127.0.0.1:8000/api/x")
+    assert len(de_l_api) == 6 and jeton_api            # 2 photos x 3 largeurs
+    pids = {p["url"].rsplit("/", 1)[-1].rsplit("-", 1)[0] for p in sur_page + de_l_api}
+    assert pids == set(v["photos"])
 
 
-def test_liens_et_chemins_autorises():
-    page = parseur.analyser(FICHE_HTML)
+def test_liste_pagination_et_fiches():
+    page = parseur.analyser(lire("liste_page_2.html"))
     textes = [t for _h, t, _r in page.liens]
-    assert "Page suivante" in textes
+    assert "Page suivante" in textes and "Page précédente" in textes
+    fiches = [h for h, _t, _r in page.liens if parseur.est_fiche(h)]
+    assert len(fiches) == 12                              # 12 annonces par page
+    assert page.jeton
+
+
+def test_chemins_autorises():
     assert parseur.chemin_autorise("/annonces/")
-    assert parseur.chemin_autorise("/annonce/ref-001/")
+    assert parseur.chemin_autorise("/annonce/ref-001")
+    assert parseur.chemin_autorise("/partenaire/librairie-des-peuples")
     assert not parseur.chemin_autorise("/recherche")
-    assert not parseur.chemin_autorise("/images/originaux/a.jpg")
-    assert parseur.est_fiche("/annonce/ref-001/")
-    assert not parseur.est_fiche("/annonces/")
+    assert not parseur.chemin_autorise("/images/originaux/pabc.jpg")
+    assert not parseur.chemin_autorise("/espace/connexion")
 
 
 def test_json_ld_invalide_ne_plante_pas():
-    html = '<script type="application/ld+json">{pas du json</script>'
-    page = parseur.analyser(html)
+    page = parseur.analyser('<script type="application/ld+json">{pas du json</script>')
     assert page.ld_json == []
-    assert parseur.extraire_annonce(page, "http://x/annonce/1/") is None
+    assert parseur.extraire_annonce(page, "http://x/annonce/1") is None
 
 
 def test_reference_de_secours_depuis_l_url():
     html = ('<script type="application/ld+json">'
             '{"@type": "Product", "name": "Livre", "offers": {"price": 1000}}</script>')
-    champs = parseur.extraire_annonce(parseur.analyser(html), "http://x/annonce/abc-9/")
-    assert champs["reference"] == "abc-9"
-    assert champs["prix"] == 1000
+    champs = parseur.extraire_annonce(parseur.analyser(html), "http://x/annonce/abc-9")
+    assert champs["reference"] == "abc-9" and champs["prix"] == 1000

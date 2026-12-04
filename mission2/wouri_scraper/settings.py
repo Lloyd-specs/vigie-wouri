@@ -1,6 +1,6 @@
 import os
 
-try:  # lit le fichier .env (absent de Git) s'il existe
+try:  # lit le fichier .env commun a la racine du depot (absent de Git)
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:
@@ -16,10 +16,9 @@ DOWNLOAD_DELAY = 1
 CONCURRENT_REQUESTS_PER_DOMAIN = 1
 RETRY_TIMES = 3
 
-# Code de groupe et email de contact : a mettre dans le fichier .env (jamais dans Git).
-# A ADAPTER : verifie les noms exacts des variables dans le .env.example de Yvan.
-_CODE = os.environ.get("CODE_GROUPE", "CODE_GROUPE_A_DEFINIR")
-_EMAIL = os.environ.get("EMAIL_CONTACT", "EMAIL_A_DEFINIR")
+# Variables du .env.example de Yvan : WOURI_GROUPE, WOURI_URL, VIGIE_CONTACT
+_CODE = os.environ.get("WOURI_GROUPE", "G00")
+_EMAIL = os.environ.get("VIGIE_CONTACT", "EMAIL_A_DEFINIR")
 USER_AGENT = f"VigieWouri/1.0 (+{_CODE}; {_EMAIL})"
 
 # --- Base commune (meme fichier SQLite que le module de Yvan) ---

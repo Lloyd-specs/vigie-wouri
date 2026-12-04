@@ -27,6 +27,10 @@ class Page:
         self.srcsets_article = []  # srcset des <img> dans article.annonce
         self.srcsets_tous = []     # srcset de toutes les <img> de la page
         self.liens = []            # (href, texte, rel)
+        self.html_auteur = None    # <p class="auteur"> (absent du JSON-LD)
+        self.html_etat = None      # <p class="etat"> : "Etat : bon etat"
+        self.galerie_id = None     # <div class="galerie-suite" data-annonce=...>
+        self.galerie_nb = 0        # data-nb : photos chargees par l'API
 
 
 class _Collecteur(HTMLParser):
@@ -36,6 +40,7 @@ class _Collecteur(HTMLParser):
         self._ld = None        # morceaux du <script ld+json> en cours
         self._lien = None      # [href, texte, rel] du <a> en cours
         self._article = 0      # profondeur dans <article class="annonce">
+        self._champ = None     # [nom, morceaux] pour <p class="auteur|etat">
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
@@ -54,10 +59,20 @@ class _Collecteur(HTMLParser):
         elif tag == "article":
             if self._article or "annonce" in a.get("class", "").split():
                 self._article += 1
+        elif tag == "p" and self._article:
+            for nom in ("auteur", "etat"):
+                if nom in a.get("class", "").split():
+                    self._champ = [nom, []]
+        elif tag == "div" and "galerie-suite" in a.get("class", "").split():
+            self.page.galerie_id = a.get("data-annonce") or None
+            nb = a.get("data-nb", "")
+            self.page.galerie_nb = int(nb) if nb.isdigit() else 0
 
     def handle_data(self, data):
         if self._ld is not None:
             self._ld.append(data)
+        if self._champ is not None:
+            self._champ[1].append(data)
         if self._lien is not None:
             self._lien[1] += data
 
@@ -73,6 +88,11 @@ class _Collecteur(HTMLParser):
             if href:
                 self.page.liens.append((href, texte.strip(), rel))
             self._lien = None
+        elif tag == "p" and self._champ is not None:
+            nom, morceaux = self._champ
+            texte = " ".join("".join(morceaux).split()) or None
+            setattr(self.page, "html_" + nom, texte)
+            self._champ = None
         elif tag == "article" and self._article:
             self._article -= 1
 
@@ -195,14 +215,16 @@ def extraire_annonce(page, url):
     reference = _premier(n, "sku", "productID", "reference", "identifier", "mpn")
     if not reference:
         reference = urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1] or None
+    etat_html = (page.html_etat or "").split(":", 1)[-1].strip() or None
     return {
         "titre": _premier(n, "name", "titre", "headline"),
-        "auteur": _premier(n, "author", "auteur", "creator"),
+        # l'auteur n'est pas dans le JSON-LD du site : on le lit dans <p class="auteur">
+        "auteur": _premier(n, "author", "auteur", "creator") or page.html_auteur,
         "isbn": _premier(n, "isbn", "gtin13", "gtin"),
         "partenaire": _premier(n, "partenaire", "seller", "publisher", "brand")
         or _premier(offres, "seller"),
         "prix": prix,
-        "etat": _etat(offres.get("itemCondition") or n.get("itemCondition") or n.get("etat")),
+        "etat": _etat(offres.get("itemCondition") or n.get("itemCondition") or n.get("etat")) or etat_html,
         "reference": reference,
     }
 
@@ -211,3 +233,26 @@ def cles_ld(page):
     """Cles du JSON-LD trouve (pour diagnostiquer un champ manquant)."""
     n = trouver_noeud(page.ld_json)
     return sorted(n.keys()) if n else []
+
+
+# ---------- API /api/annonces/{id}/photos (photos chargees par JavaScript) ----------
+
+def url_api_photos(page):
+    """Chemin de l'API qui fournit la suite de la galerie, ou None."""
+    if page.galerie_id and page.galerie_nb > 0:
+        return f"/api/annonces/{page.galerie_id}/photos"
+    return None
+
+
+def photos_api(texte_json, url_page):
+    """(photos, jeton) a partir de la reponse JSON de l'API."""
+    from urllib.parse import urljoin as _urljoin
+    donnees = json.loads(texte_json)
+    vues, photos = set(), []
+    for p in donnees.get("photos", []):
+        for url, largeur in parse_srcset(p.get("srcset", "")):
+            absolue = _urljoin(url_page, url)
+            if (absolue, largeur) not in vues:
+                vues.add((absolue, largeur))
+                photos.append({"url": absolue, "largeur": largeur})
+    return photos, (donnees.get("controle") or None)
