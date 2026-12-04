@@ -13,3 +13,5 @@ __pycache__/
 
 # Base de données et fichiers produits
 donnees/
+
+venv/
