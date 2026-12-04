@@ -2,13 +2,15 @@
 httpx2>=2.13
 python-dotenv>=1.0
 
+# Mission 2 : scraping Scrapy
+scrapy
+pydantic
+
 # Mission 3 : navigateur piloté et captures
 playwright>=1.65
 pytest
-<<<<<<< HEAD
 tzdata
-scrapy
-pydantic
-=======
-tzdata
->>>>>>> origin/main
+
+# Mission 5 : OCR
+pytesseract
+Pillow

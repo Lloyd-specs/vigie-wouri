@@ -1,0 +1,14 @@
+{
+    "python.defaultInterpreterPath": "/usr/bin/python3",
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": ["tests_m3/"],
+    "python.envFile": "${workspaceFolder}/.env",
+    "terminal.integrated.env.linux": {
+        "LD_LIBRARY_PATH": "/tmp/chromium_deps/usr/lib/x86_64-linux-gnu",
+        "PYTHONPATH": "${workspaceFolder}"
+    },
+    "files.exclude": {
+        "**/__pycache__": true,
+        ".pytest_cache": true
+    }
+}

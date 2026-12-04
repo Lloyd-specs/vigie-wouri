@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 import pytesseract
 
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+# pytesseract.pytesseract.tesseract_cmd auto-detect
 
 # Zone du prix, en fractions de l'image : (gauche, haut, droite, bas)
 ZONE_PRIX = (0.58, 0.13, 1.0, 0.22)

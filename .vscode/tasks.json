@@ -1,0 +1,83 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "0. Lancer le site Wouri",
+            "type": "shell",
+            "command": "export LD_LIBRARY_PATH=/tmp/chromium_deps/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH && python3 ../TP_Groupe_site_etudiants/wouri_marketplace/serveur.py",
+            "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "--- MISSION 1 (Yvan) : Collecteur HTTP ---",
+            "type": "shell",
+            "command": "export LD_LIBRARY_PATH=/tmp/chromium_deps/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH && echo '=== MISSION 1 : Collecteur HTTP (Yvan) ===' && python3 -m vigie.collecte",
+            "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+            "problemMatcher": []
+        },
+        {
+            "label": "--- MISSION 2 (Hue) : Scrapy spider ---",
+            "type": "shell",
+            "command": "cd mission2 && echo '=== MISSION 2 : Scrapy (engwembala-hue) ===' && scrapy crawl annonces -s LOG_LEVEL=INFO",
+            "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+            "problemMatcher": []
+        },
+        {
+            "label": "--- MISSION 3 (Lloyd) : Captures 153 annonces ---",
+            "type": "shell",
+            "command": "export LD_LIBRARY_PATH=/tmp/chromium_deps/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH && echo '=== MISSION 3 : Captures (creator_8) ===' && python3 -m mission3 captures --dev",
+            "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+            "problemMatcher": []
+        },
+        {
+            "label": "--- MISSION 3 (Lloyd) : Espace partenaire + API ---",
+            "type": "shell",
+            "command": "export LD_LIBRARY_PATH=/tmp/chromium_deps/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH && echo '=== MISSION 3 : Espace partenaire ===' && python3 -m mission3 espace --preuves",
+            "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+            "problemMatcher": []
+        },
+        {
+            "label": "--- MISSION 3 (Lloyd) : Tests 30/30 ---",
+            "type": "shell",
+            "command": "export LD_LIBRARY_PATH=/tmp/chromium_deps/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH && echo '=== MISSION 3 : Tests ===' && python3 -m pytest tests_m3/ -v",
+            "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+            "problemMatcher": []
+        },
+        {
+            "label": "--- MISSION 3 (Lloyd) : Demo rapide (3 captures) ---",
+            "type": "shell",
+            "command": "export LD_LIBRARY_PATH=/tmp/chromium_deps/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH && python3 -m mission3 captures --dev --limite 3",
+            "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+            "problemMatcher": []
+        },
+        {
+            "label": "--- MISSION 4 (Meutcheho) : Téléchargement photos ---",
+            "type": "shell",
+            "command": "echo '=== MISSION 4 : Téléchargement photos (meutchehojj) ===' && python3 tests/tester_telechargement_wouri.py",
+            "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+            "problemMatcher": []
+        },
+        {
+            "label": "--- MISSION 5 (Ines) : OCR prix ---",
+            "type": "shell",
+            "command": "echo '=== MISSION 5 : OCR et détection (inesstalla35) ===' && python3 mission5/evaluer.py && echo '' && echo '--- Évaluation suspectes ---' && python3 mission5/evaluer_suspectes_g13.py",
+            "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+            "problemMatcher": []
+        },
+        {
+            "label": "=== TOUT LANCER (toutes les missions) ===",
+            "type": "shell",
+            "command": "export LD_LIBRARY_PATH=/tmp/chromium_deps/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH && rm -f donnees/vigie.sqlite && echo '========== MISSION 1 ==========' && python3 -m vigie.collecte && echo '' && echo '========== MISSION 2 ==========' && cd mission2 && timeout 60 scrapy crawl annonces -s LOG_LEVEL=INFO -s CLOSESPIDER_ITEMCOUNT=20 && cd .. && echo '' && echo '========== MISSION 3 : CAPTURES ==========' && python3 -m mission3 captures --dev && echo '' && echo '========== MISSION 3 : ESPACE ==========' && python3 -m mission3 espace --preuves && echo '' && echo '========== MISSION 3 : TESTS ==========' && python3 -m pytest tests_m3/ -v && echo '' && echo '========== TERMINÉ =========='",
+            "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+            "problemMatcher": []
+        },
+        {
+            "label": "Voir la base SQLite",
+            "type": "shell",
+            "command": "python3 -c \"import sqlite3; db=sqlite3.connect('donnees/vigie.sqlite'); [print(f'  {t:20s}: {db.execute(f\\\"SELECT COUNT(*) FROM {t}\\\").fetchone()[0]} lignes') for t in ['requetes','captures','photos','controles','statistiques']]; db.close()\"",
+            "presentation": {"reveal": "always", "panel": "dedicated", "clear": true},
+            "problemMatcher": []
+        }
+    ]
+}
