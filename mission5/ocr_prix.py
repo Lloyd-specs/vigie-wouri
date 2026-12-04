@@ -6,41 +6,47 @@ import pytesseract
 
 pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
+# Zone du prix, en fractions de l'image : (gauche, haut, droite, bas)
+ZONE_PRIX = (0.58, 0.13, 1.0, 0.22)
+
 
 def charger(chemin):
     return Image.open(chemin).convert("RGB")
 
 
-# --- Prétraitements (on les comparera sur le taux de prix bien lus) ---
+# --- Prétraitements ---
 def pretraitement_brut(img):
     return img
 
 
 def pretraitement_agrandi(img, facteur=2):
-    largeur, hauteur = img.size
-    return img.resize((largeur * facteur, hauteur * facteur), Image.LANCZOS)
+    return img.resize((img.width * facteur, img.height * facteur), Image.LANCZOS)
 
 
 def pretraitement_binarise(img):
     gris = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2GRAY)
-    _, noir_blanc = cv2.threshold(gris, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    return Image.fromarray(noir_blanc)
+    _, nb = cv2.threshold(gris, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    return Image.fromarray(nb)
 
 
-def pretraitement_recadre(img, zone=(0.0, 0.0, 1.0, 1.0)):
-    # zone = (gauche, haut, droite, bas) en fractions de l'image.
-    # On ajustera ces valeurs quand on verra une vraie capture.
-    largeur, hauteur = img.size
+def pretraitement_recadre(img, zone=ZONE_PRIX):
+    w, h = img.size
     x0, y0, x1, y1 = zone
-    return img.crop((int(x0 * largeur), int(y0 * hauteur),
-                     int(x1 * largeur), int(y1 * hauteur)))
+    return img.crop((int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h)))
 
 
+def pretraitement_recadre_agrandi_binarise(img):
+    return pretraitement_binarise(pretraitement_agrandi(pretraitement_recadre(img)))
+
+
+# nom -> (fonction, mode de lecture de Tesseract)
+# psm 6 = bloc de texte, psm 7 = une seule ligne (pour une zone recadrée)
 PRETRAITEMENTS = {
-    "brut": pretraitement_brut,
-    "agrandi": pretraitement_agrandi,
-    "binarise": pretraitement_binarise,
-    "recadre": pretraitement_recadre,
+    "brut": (pretraitement_brut, 6),
+    "agrandi": (pretraitement_agrandi, 6),
+    "binarise": (pretraitement_binarise, 6),
+    "recadre": (pretraitement_recadre, 7),
+    "recadre+agrandi+binarise": (pretraitement_recadre_agrandi_binarise, 7),
 }
 
 
@@ -52,20 +58,19 @@ def extraire_prix(texte):
         chiffres = re.sub(r"\D", "", m.group(1))
         if chiffres:
             return int(chiffres)
-    # Plan B : premier nombre d'au moins 3 chiffres
     compact = texte.replace(" ", "").replace(".", "")
     m = re.search(r"\d{3,}", compact)
     return int(m.group()) if m else None
 
 
-def lire_prix(img, methode="brut"):
-    preparee = PRETRAITEMENTS[methode](img)
-    texte = pytesseract.image_to_string(preparee, lang="fra", config="--psm 6")
+def lire_prix(img, methode="recadre"):
+    fonction, psm = PRETRAITEMENTS[methode]
+    texte = pytesseract.image_to_string(fonction(img), lang="fra", config=f"--psm {psm}")
     return texte.strip(), extraire_prix(texte)
 
 
 if __name__ == "__main__":
-    image = charger("captures/test_prix.png")
+    image = charger("captures/dev/A0001.png")
     for nom in PRETRAITEMENTS:
         texte, prix = lire_prix(image, nom)
-        print(f"{nom:10s} -> prix = {prix}   (texte lu : {texte!r})")
+        print(f"{nom:26s} -> prix = {prix}   (texte : {texte[:40]!r})")
