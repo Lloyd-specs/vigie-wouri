@@ -201,7 +201,7 @@ with sync_playwright() as p:
     import subprocess
     r = subprocess.run([
         "curl", "-s",
-        "-H", "Authorization: token GITHUB_TOKEN_REMOVED",
+        "-H", f"Authorization: token {os.environ.get('GITHUB_TOKEN', '')}",
         "https://api.github.com/repos/yvanloickano2019-cmyk/vigie-wouri/commits?per_page=6"
     ], capture_output=True, text=True)
     commits = json.loads(r.stdout)
